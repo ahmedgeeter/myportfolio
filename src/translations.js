@@ -30,17 +30,17 @@ export const translations = {
     },
     about: {
       sectionTitle: "About",
-      headline: "Production-focused backend and AI systems engineering.",
-      p1: "I build backend services and multi-agent workflows designed for reliability and measurable throughput. Rather than relying on simple wrappers, my work centers on deterministic state machines, asynchronous concurrency, and strict schema validation with Pydantic.",
-      p2: "My core stack includes Python (AsyncIO), FastAPI, LangGraph, Redis, PostgreSQL, and Docker, with a disciplined focus on clean architecture, automated testing (Pytest), and sub-second response times.",
+      headline: "Backend and AI systems engineering.",
+      p1: "I build backend services and multi-agent workflows that keep working when a model or a provider fails. My work centers on explicit state machines, asynchronous concurrency, and strict schema validation with Pydantic.",
+      p2: "My core stack includes Python (AsyncIO), FastAPI, LangGraph, Redis, PostgreSQL, and Docker, with a disciplined focus on clean architecture, and automated testing (Pytest).",
       highlights: [
         {
           title: "Distributed Concurrency",
-          desc: "Full-duplex WebSockets, Celery task decoupling, and Redis caching for responsive APIs."
+          desc: "Full-duplex WebSockets, and Celery workers that take slow tasks off the API."
         },
         {
           title: "Stateful Agent Graphs",
-          desc: "Cyclic workflows with LangGraph, bounded tool calling, and Redis session checkpoints."
+          desc: "Cyclic workflows with LangGraph, and tool calling limited by user role."
         },
         {
           title: "Model Evals & Alignment",
@@ -62,7 +62,7 @@ export const translations = {
           id: "autohire",
           title: "AutoHire",
           subtitle: "Autonomous Real-Time Technical Interview Platform",
-          desc: "A live technical interview engine utilizing LangGraph state machines paired with bidirectional FastAPI WebSockets. Transcript evaluation is decoupled into background Celery workers backed by Redis, with runtime fallback routing from Groq to Google Gemini Flash during provider throttling.",
+          desc: "A live technical interview engine utilizing LangGraph state machines paired with bidirectional FastAPI WebSockets. Answers are scored by a Celery worker over Redis, with an in-process fallback, and model calls fall back from Groq to Google Gemini.",
           tags: ["FastAPI", "LangGraph", "WebSockets", "Redis", "Celery", "Pytest", "React"],
           demo: "https://ai-automation-interview.vercel.app/",
           github: "https://github.com/ahmedgeeter/ai-interview-automation",
@@ -72,9 +72,9 @@ export const translations = {
         {
           id: "shiphny",
           title: "Shiphny",
-          subtitle: "Multi-Agent Logistics Platform",
-          desc: "An enterprise logistics support assistant powered by a LangGraph cyclic agent with deterministic tool boundaries (tracking, cancellation, billing). Features PostgreSQL with Alembic migrations for transactional persistence, Redis session management, and automated fallback chains between Groq and Gemini.",
-          tags: ["FastAPI", "LangGraph", "PostgreSQL", "Alembic", "Redis", "Docker"],
+          subtitle: "AI Support Agent for a Demo Shipping Company",
+          desc: "A support assistant for a fictional shipping company, built as a LangGraph agent with tools for tracking, cancellation and billing. Identity checks run in code before any customer data is shown. Uses PostgreSQL with Alembic migrations and falls back between model providers.",
+          tags: ["FastAPI", "LangGraph", "PostgreSQL", "Alembic", "Docker"],
           demo: "https://shiphny-ai-support.vercel.app/",
           github: "https://github.com/ahmedgeeter/shiphny-ai-support",
           image: "/project-shiphny.png"
@@ -83,8 +83,8 @@ export const translations = {
           id: "meridian",
           title: "Meridian",
           subtitle: "Multimodal Document Intelligence",
-          desc: "An end-to-end vision-language pipeline auditing industrial blueprints and invoices using Meta Llama-3.2 Vision. Incorporates Whisper speech transcription with intelligent Voice Activity Detection (VAD) and deterministic Pydantic v2 schemas.",
-          tags: ["FastAPI", "Llama 3.2 Vision", "Whisper", "Pydantic v2", "React"],
+          desc: "Audits blueprints and invoices with a Qwen vision model, transcribes voice notes with Whisper, and returns results validated by Pydantic v2 schemas.",
+          tags: ["FastAPI", "Qwen Vision", "Whisper", "Pydantic v2", "React"],
           demo: "https://ai-auditor-ocr-voice.vercel.app/",
           github: "https://github.com/ahmedgeeter/ai-auditor-ocr-voice",
           image: "/project-ai-auditor/Screenshot 2026-04-13 210744.png"
@@ -93,8 +93,8 @@ export const translations = {
           id: "guardrails",
           title: "LLM Safety Guardrail API",
           subtitle: "Security Microservice for AI Workflows",
-          desc: "High-performance microservice enforcing strict Pydantic output validation, prompt-injection detection, and automated PII anonymization before upstream LLM dispatch.",
-          tags: ["FastAPI", "Pydantic v2", "Redis", "Docker"],
+          desc: "Checks prompts before they reach an LLM: rule-based detection of common English prompt-injection patterns, and redaction of emails, phone numbers, cards and API keys.",
+          tags: ["FastAPI", "Pydantic v2", "Pytest", "Docker"],
           demo: null,
           github: "https://github.com/ahmedgeeter/LLM-Safety-Guardrail-API",
           image: "/project-rag.png",
@@ -104,16 +104,16 @@ export const translations = {
     },
     experience: {
       sectionTitle: "Experience",
-      headline: "Professional experience and engineering contributions.",
+      headline: "Independent work and contract roles.",
       jobs: [
         {
           role: "AI & Backend Software Engineer",
-          company: "Independent Contractor · Remote",
+          company: "Independent Projects · Remote",
           period: "Jan 2024 — Present",
           bullets: [
-            "Architected and deployed asynchronous FastAPI backends and RAG pipelines; moved heavy processing into Redis-backed Celery queues, cutting synchronous API response latency by 45%.",
-            "Implemented multi-provider LLM fallback routing across Groq, Gemini, and OpenAI to eliminate rate limits and maintain 99.9% uptime.",
-            "Engineered commerce backends integrating payment webhooks (Stripe) with atomic PostgreSQL ledger updates; containerized services via Docker and GitHub Actions CI/CD."
+            "Built and deployed asynchronous FastAPI backends and RAG pipelines, with slow processing moved to Redis-backed Celery workers.",
+            "Added fallback between Groq, Gemini and OpenAI, so a rate limit or an outage at one provider does not stop the app.",
+            "Built a commerce backend integrating payment webhooks (Stripe) with atomic PostgreSQL ledger updates; containerized services via Docker and GitHub Actions CI/CD."
           ],
           skills: ["Python", "FastAPI", "LangGraph", "Redis", "Celery", "Docker", "PostgreSQL", "CI/CD"]
         },
@@ -148,10 +148,10 @@ export const translations = {
           title: "AI & Agentic Systems",
           skills: [
             "LangGraph (Cyclic Graphs)",
-            "Production RAG",
+            "RAG Pipelines",
             "Tool Calling Guardrails",
             "LiteLLM Provider Routing",
-            "Redis Checkpointing",
+            "Provider Fallback",
             "Groq & Gemini APIs",
             "Whisper & Vision LLMs"
           ]
@@ -264,17 +264,17 @@ export const translations = {
     },
     about: {
       sectionTitle: "نبذة عني",
-      headline: "هندسة أنظمة ذكاء اصطناعي وواجهات خلفية موجهة للإنتاج.",
-      p1: "أركز على بناء واجهات برمجية وأنظمة وكلاء متعددين مصممة للمتانة ومعدلات الإنتاجية العالية. بدلاً من الاعتماد على واجهات سطحية، يرتكز عملي على آلات الحالات الحتمية، والتزامن غير المتزامن، والتدقيق الصارم للمخططات عبر Pydantic.",
-      p2: "تتضمن أدواتي الأساسية بايثون (AsyncIO)، و FastAPI، و LangGraph، و Redis، و PostgreSQL، و Docker، مع التزام كامل بالمعمارية النظيفة، والاختبارات المؤتمتة (Pytest)، وسرعة الاستجابة.",
+      headline: "هندسة أنظمة ذكاء اصطناعي وواجهات خلفية.",
+      p1: "أركز على بناء واجهات برمجية وأنظمة وكلاء متعددين تستمر في العمل عند تعطل نموذج أو مزود. يرتكز عملي على آلات حالات واضحة، والتزامن غير المتزامن، والتدقيق الصارم للمخططات عبر Pydantic.",
+      p2: "تتضمن أدواتي الأساسية بايثون (AsyncIO)، و FastAPI، و LangGraph، و Redis، و PostgreSQL، و Docker، مع التزام كامل بالمعمارية النظيفة، والاختبارات المؤتمتة (Pytest).",
       highlights: [
         {
           title: "أنظمة موزعة ومتزامنة",
-          desc: "اتصال WebSockets بـ FastAPI، وفصل المهام بـ Celery، وتخزين مؤقت بـ Redis."
+          desc: "اتصال WebSockets بـ FastAPI، ونقل المهام البطيئة إلى Celery."
         },
         {
           title: "مخططات وكلاء أذكياء",
-          desc: "تدفقات عمل حلقية بـ LangGraph، واستدعاء أدوات مقيد الصلاحيات، وحفظ الجلسات."
+          desc: "تدفقات عمل حلقية بـ LangGraph، واستدعاء أدوات محدد حسب صلاحية المستخدم."
         },
         {
           title: "محاذاة وأمان النماذج",
@@ -296,7 +296,7 @@ export const translations = {
           id: "autohire",
           title: "AutoHire",
           subtitle: "منصة تقييم مقابلات تقنية ذكية ولحظية",
-          desc: "محرك مقابلات تقنية حية يعتمد على آلة حالات LangGraph واتصال WebSockets ثنائي الاتجاه في FastAPI. فصل تقييم الإجابات إلى مهام خلفية في Celery و Redis للحفاظ على انسيابية الحوار بدون أي تأخير، مع توجيه تلقائي بديل بين Groq و Gemini Flash.",
+          desc: "محرك مقابلات تقنية حية يعتمد على آلة حالات LangGraph واتصال WebSockets ثنائي الاتجاه في FastAPI. يقيّم الإجابات عامل Celery عبر Redis مع بديل داخل الخدمة نفسها، وتنتقل طلبات النموذج من Groq إلى Gemini عند التعطل.",
           tags: ["FastAPI", "LangGraph", "WebSockets", "Redis", "Celery", "Pytest", "React"],
           demo: "https://ai-automation-interview.vercel.app/",
           github: "https://github.com/ahmedgeeter/ai-interview-automation",
@@ -306,9 +306,9 @@ export const translations = {
         {
           id: "shiphny",
           title: "Shiphny",
-          subtitle: "منصة ذكاء لوجستي متعددة الوكلاء للمؤسسات",
-          desc: "مساعد دعم لوجستي يعتمد على وكيل حلقي بـ LangGraph مع حدود أدوات مقيدة محددة الصلاحيات (تتبع، إلغاء، فواتير). يستخدم PostgreSQL مع ترحيلات Alembic لتوثيق المعاملات، وذاكرة جلسات بـ Redis، ومسارات تبديل تلقائي بين Groq و Gemini.",
-          tags: ["FastAPI", "LangGraph", "PostgreSQL", "Alembic", "Redis", "Docker"],
+          subtitle: "مساعد دعم ذكي لشركة شحن تجريبية",
+          desc: "مساعد دعم لشركة شحن خيالية، مبني كوكيل LangGraph بأدوات للتتبع والإلغاء والفواتير. يتأكد الكود من هوية العميل قبل عرض أي بيانات. يستخدم PostgreSQL مع ترحيلات Alembic وينتقل بين مزودي النماذج عند التعطل.",
+          tags: ["FastAPI", "LangGraph", "PostgreSQL", "Alembic", "Docker"],
           demo: "https://shiphny-ai-support.vercel.app/",
           github: "https://github.com/ahmedgeeter/shiphny-ai-support",
           image: "/project-shiphny.png"
@@ -317,8 +317,8 @@ export const translations = {
           id: "meridian",
           title: "Meridian",
           subtitle: "نظام تدقيق المستندات والمخططات الصناعية",
-          desc: "خط معالجة متكامل للرؤية واللغة لتحليل وتدقيق المخططات الهندسية والفواتير الصناعية المعقدة عبر Meta Llama-3.2 Vision والمطابقة الصوتية عبر Whisper مع كشف النشاط الصوتي (VAD) وفحوصات صارمة بـ Pydantic v2.",
-          tags: ["FastAPI", "Llama 3.2 Vision", "Whisper", "Pydantic v2", "React"],
+          desc: "يدقق المخططات الهندسية والفواتير بنموذج رؤية من Qwen، ويفرّغ الملاحظات الصوتية بـ Whisper، ويتحقق من شكل النتائج بـ Pydantic v2.",
+          tags: ["FastAPI", "Qwen Vision", "Whisper", "Pydantic v2", "React"],
           demo: "https://ai-auditor-ocr-voice.vercel.app/",
           github: "https://github.com/ahmedgeeter/ai-auditor-ocr-voice",
           image: "/project-ai-auditor/Screenshot 2026-04-13 210744.png"
@@ -326,9 +326,9 @@ export const translations = {
         {
           id: "guardrails",
           title: "LLM Safety Guardrail API",
-          subtitle: "خدمة أمنية لحماية وتدقيق مخرجات ومدخلات النماذج",
-          desc: "خدمة مصغرة عالية الأداء تفرض التحقق الصارم من صحة البيانات بـ Pydantic v2، وتمنع حقن الأوامر، وتخفي البيانات الحساسة (PII) تلقائياً قبل إرسال الطلبات للنماذج.",
-          tags: ["FastAPI", "Pydantic v2", "Redis", "Docker"],
+          subtitle: "خدمة لفحص مدخلات النماذج اللغوية",
+          desc: "تفحص الطلب قبل وصوله للنموذج: قواعد تكشف أنماط حقن الأوامر الشائعة بالإنجليزية، وإخفاء الإيميلات وأرقام الهواتف والبطاقات ومفاتيح API.",
+          tags: ["FastAPI", "Pydantic v2", "Pytest", "Docker"],
           demo: null,
           github: "https://github.com/ahmedgeeter/LLM-Safety-Guardrail-API",
           image: "/project-rag.png",
@@ -338,15 +338,15 @@ export const translations = {
     },
     experience: {
       sectionTitle: "الخبرات",
-      headline: "المحطات المهنية والمساهمات الهندسية.",
+      headline: "مشاريع مستقلة وأدوار تعاقدية.",
       jobs: [
         {
           role: "مهندس برمجيات ذكاء اصطناعي وباك إند",
-          company: "مطور مستقل · تعاقد عن بُعد",
+          company: "مشاريع مستقلة · عن بُعد",
           period: "يناير 2024 — حتى الآن",
           bullets: [
-            "تطوير واجهات FastAPI غير متزامنة وخطوط RAG، ونقل معالجات النماذج الثقيلة إلى طوابير Celery و Redis لتقليص زمن استجابة الـ API بنسبة 45%.",
-            "بناء منظومة توجيه وتبديل بديلة بين مزودي النماذج (Groq و Gemini و OpenAI) لتفادي حدود الاستخدام وتحقيق جاهزية 99.9%.",
+            "تطوير واجهات FastAPI غير متزامنة وخطوط RAG، ونقل المعالجات البطيئة إلى طوابير Celery و Redis.",
+            "إضافة تبديل بين Groq و Gemini و OpenAI حتى لا يتوقف التطبيق عند تعطل أحد المزودين.",
             "هندسة واجهات تجارية وربط خطافات الدفع مع تحديثات قيود ذرية في PostgreSQL، وحزم الخدمات عبر Docker و GitHub Actions."
           ],
           skills: ["Python", "FastAPI", "LangGraph", "Redis", "Celery", "Docker", "PostgreSQL", "CI/CD"]
@@ -376,16 +376,16 @@ export const translations = {
     },
     skills: {
       sectionTitle: "المهارات التقنية",
-      headline: "التقنيات الأساسية المعتمدة في بيئات الإنتاج.",
+      headline: "التقنيات الأساسية التي أعمل بها.",
       groups: [
         {
           title: "الذكاء الاصطناعي والوكلاء",
           skills: [
             "LangGraph (مخططات حلقية)",
-            "معمارية RAG للإنتاج",
+            "خطوط RAG",
             "بوابات استدعاء الأدوات",
             "LiteLLM وإدارة التبديل",
-            "حفظ الجلسات بـ Redis",
+            "التبديل بين المزودين",
             "واجهات Groq و Gemini",
             "Whisper ونماذج الرؤية"
           ]

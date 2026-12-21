@@ -58,7 +58,7 @@ const ProjectPreview = ({ project }) => {
           <span className="text-[10px] text-blue-400">FastAPI • Pydantic v2</span>
         </div>
         <pre className="text-slate-300 leading-relaxed text-[11px] overflow-x-auto font-mono py-1">
-          <span className="text-blue-400">@router.post</span>(<span className="text-emerald-400">"/v1/guardrails/sanitize"</span>){'\n'}
+          <span className="text-blue-400">@router.post</span>(<span className="text-emerald-400">"/v1/guard/inspect"</span>){'\n'}
           <span className="text-purple-400">async def</span> <span className="text-amber-300">sanitize_prompt</span>(req: <span className="text-cyan-300">PromptRequest</span>):{'\n'}
           {'  '}sanitized = <span className="text-blue-400">await</span> guardrail.filter_pii(req.text){'\n'}
           {'  '}passed = <span className="text-blue-400">await</span> guardrail.detect_injection(sanitized){'\n'}
