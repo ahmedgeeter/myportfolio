@@ -114,7 +114,7 @@ export default function App() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           
           <a href="#" className="text-base font-bold text-white hover:text-blue-400 transition-colors">
-            Ahmed Gaiter
+            Ahmed Ekramy
           </a>
 
           <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
@@ -136,8 +136,8 @@ export default function App() {
             </button>
 
             <a 
-              href="/Ahmed_Gaiter_AI_Engineer_CV.pdf"
-              download="Ahmed_Gaiter_AI_Engineer_CV.pdf"
+              href="/Ahmed_Ekramy_CV.pdf"
+              download="Ahmed_Ekramy_CV.pdf"
               className="px-3.5 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm"
             >
               <Download size={13} />
@@ -181,8 +181,8 @@ export default function App() {
 
           <div className="flex flex-wrap items-center gap-3">
             <a 
-              href="/Ahmed_Gaiter_AI_Engineer_CV.pdf"
-              download="Ahmed_Gaiter_AI_Engineer_CV.pdf"
+              href="/Ahmed_Ekramy_CV.pdf"
+              download="Ahmed_Ekramy_CV.pdf"
               className="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-all flex items-center gap-2 shadow-sm"
             >
               <Download size={15} />
@@ -442,11 +442,8 @@ export default function App() {
                       {cert.title}
                     </h5>
                     <span className="text-xs font-medium text-blue-400 block mb-1">
-                      {cert.issuer} • {cert.year}
+                      {cert.year ? `${cert.issuer} • ${cert.year}` : cert.issuer}
                     </span>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      {cert.desc}
-                    </p>
                   </div>
                 </div>
               ))}
@@ -507,8 +504,8 @@ export default function App() {
               </a>
 
               <a 
-                href="/Ahmed_Gaiter_AI_Engineer_CV.pdf"
-                download="Ahmed_Gaiter_AI_Engineer_CV.pdf"
+                href="/Ahmed_Ekramy_CV.pdf"
+                download="Ahmed_Ekramy_CV.pdf"
                 className="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-all flex items-center gap-1.5"
               >
                 <Download size={14} />

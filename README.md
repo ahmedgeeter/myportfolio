@@ -1,4 +1,4 @@
-# Ahmed Gaiter's portfolio
+# Ahmed Ekramy's portfolio
 
 The source of [ahmedgaiter.site](https://www.ahmedgaiter.site/): a single page in English and Arabic with projects, experience and contact details.
 
