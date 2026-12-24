@@ -32,15 +32,15 @@ export const translations = {
       sectionTitle: "About",
       headline: "Backend and AI systems engineering.",
       p1: "I build backend services and multi-agent workflows that keep working when a model or a provider fails. My work centers on explicit state machines, asynchronous concurrency, and strict schema validation with Pydantic.",
-      p2: "My core stack includes Python (AsyncIO), FastAPI, LangGraph, Redis, PostgreSQL, and Docker, with a disciplined focus on clean architecture, and automated testing (Pytest).",
+      p2: "My core stack includes Python (AsyncIO), FastAPI, LangGraph, Redis, PostgreSQL, and Docker, with a disciplined focus on clean architecture and automated testing (Pytest).",
       highlights: [
         {
           title: "Distributed Concurrency",
-          desc: "Full-duplex WebSockets, and Celery workers that take slow tasks off the API."
+          desc: "Full-duplex WebSockets and Celery workers that take slow tasks off the API."
         },
         {
           title: "Stateful Agent Graphs",
-          desc: "Cyclic workflows with LangGraph, and tool calling limited by user role."
+          desc: "Cyclic workflows with LangGraph and tool calling limited by user role."
         },
         {
           title: "Model Evals & Alignment",
@@ -87,13 +87,13 @@ export const translations = {
           tags: ["FastAPI", "Qwen Vision", "Whisper", "Pydantic v2", "React"],
           demo: "https://ai-auditor-ocr-voice.vercel.app/",
           github: "https://github.com/ahmedgeeter/ai-auditor-ocr-voice",
-          image: "/project-ai-auditor/Screenshot 2026-04-13 210744.png"
+          image: "/project-meridian-audit.png"
         },
         {
           id: "guardrails",
           title: "LLM Safety Guardrail API",
           subtitle: "Security Microservice for AI Workflows",
-          desc: "Checks prompts before they reach an LLM: rule-based detection of common English prompt-injection patterns, and redaction of emails, phone numbers, cards and API keys.",
+          desc: "Checks prompts before they reach an LLM: rule-based detection of common prompt-injection phrases in English and Arabic, and redaction of emails, phone numbers, cards and API keys.",
           tags: ["FastAPI", "Pydantic v2", "Pytest", "Docker"],
           demo: null,
           github: "https://github.com/ahmedgeeter/LLM-Safety-Guardrail-API",
@@ -230,7 +230,8 @@ export const translations = {
       btnLinkedIn: "LinkedIn",
       btnGitHub: "GitHub",
       btnResume: "Download Resume (PDF)",
-      footer: "© {year} Ahmed Gaiter. Built with clean architecture and simplicity."
+      copyEmail: "Copy email",
+      footer: "© {year} Ahmed Gaiter. Built with React and Vite."
     }
   },
   ar: {
@@ -321,13 +322,13 @@ export const translations = {
           tags: ["FastAPI", "Qwen Vision", "Whisper", "Pydantic v2", "React"],
           demo: "https://ai-auditor-ocr-voice.vercel.app/",
           github: "https://github.com/ahmedgeeter/ai-auditor-ocr-voice",
-          image: "/project-ai-auditor/Screenshot 2026-04-13 210744.png"
+          image: "/project-meridian-audit.png"
         },
         {
           id: "guardrails",
           title: "LLM Safety Guardrail API",
           subtitle: "خدمة لفحص مدخلات النماذج اللغوية",
-          desc: "تفحص الطلب قبل وصوله للنموذج: قواعد تكشف أنماط حقن الأوامر الشائعة بالإنجليزية، وإخفاء الإيميلات وأرقام الهواتف والبطاقات ومفاتيح API.",
+          desc: "تفحص الطلب قبل وصوله للنموذج: قواعد تكشف عبارات حقن الأوامر الشائعة بالإنجليزية والعربية، وإخفاء الإيميلات وأرقام الهواتف والبطاقات ومفاتيح API.",
           tags: ["FastAPI", "Pydantic v2", "Pytest", "Docker"],
           demo: null,
           github: "https://github.com/ahmedgeeter/LLM-Safety-Guardrail-API",
@@ -464,7 +465,8 @@ export const translations = {
       btnLinkedIn: "لينكد إن",
       btnGitHub: "جيت هاب",
       btnResume: "تحميل السيرة الذاتية (PDF)",
-      footer: "© {year} أحمد جيتر. صُمم وهُندس بكل بساطة واحترافية."
+      copyEmail: "نسخ البريد",
+      footer: "© {year} أحمد جيتر. مبني بـ React و Vite."
     }
   }
 };

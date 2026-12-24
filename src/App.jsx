@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   Mail, Github, Linkedin, ExternalLink, 
   Languages, ChevronLeft, ChevronRight, Download, MessageCircle, 
@@ -54,15 +54,17 @@ const ProjectPreview = ({ project }) => {
     return (
       <div className="w-full h-52 sm:h-60 rounded-xl bg-[#090d16] border border-slate-800/80 p-4 flex flex-col justify-center font-mono text-xs">
         <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 text-[11px] text-slate-400">
-          <span className="font-semibold text-slate-300">guardrail_service.py</span>
+          <span className="font-semibold text-slate-300">main.py</span>
           <span className="text-[10px] text-blue-400">FastAPI • Pydantic v2</span>
         </div>
-        <pre className="text-slate-300 leading-relaxed text-[11px] overflow-x-auto font-mono py-1">
-          <span className="text-blue-400">@router.post</span>(<span className="text-emerald-400">"/v1/guard/inspect"</span>){'\n'}
-          <span className="text-purple-400">async def</span> <span className="text-amber-300">sanitize_prompt</span>(req: <span className="text-cyan-300">PromptRequest</span>):{'\n'}
-          {'  '}sanitized = <span className="text-blue-400">await</span> guardrail.filter_pii(req.text){'\n'}
-          {'  '}passed = <span className="text-blue-400">await</span> guardrail.detect_injection(sanitized){'\n'}
-          {'  '}<span className="text-purple-400">return</span> <span className="text-cyan-300">SanitizedResponse</span>(text=sanitized, safe=passed)
+        <pre dir="ltr" className="text-left text-slate-300 leading-relaxed text-[11px] overflow-x-auto font-mono py-1">
+          <span className="text-blue-400">@app.post</span>(<span className="text-emerald-400">{'"/v1/guard/inspect"'}</span>){'\n'}
+          <span className="text-purple-400">def</span> <span className="text-amber-300">inspect_prompt</span>(request: <span className="text-cyan-300">GuardRequest</span>):{'\n'}
+          {'  '}passed, risk, threats, sanitized = <span className="text-amber-300">evaluate_guardrails</span>({'\n'}
+          {'    '}prompt=request.prompt,{'\n'}
+          {'    '}redact=request.redact_pii,{'\n'}
+          {'    '}strict=request.strict_mode,{'\n'}
+          {'  '})
         </pre>
       </div>
     );
@@ -94,8 +96,12 @@ export default function App() {
     document.documentElement.lang = nextLang;
   };
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText('ahmedekramy303@gmail.com');
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('ahmedekramy303@gmail.com');
+    } catch {
+      return; // The browser refused; the address stays visible to copy by hand.
+    }
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -204,7 +210,7 @@ export default function App() {
             <button
               onClick={copyEmail}
               className="px-3.5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 text-xs font-mono transition-all flex items-center gap-1.5"
-              title="Copy Email"
+              title={t.contact.copyEmail}
             >
               {copiedEmail ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
               <span>{copiedEmail ? t.hero.copied : 'ahmedekramy303@gmail.com'}</span>
@@ -512,7 +518,7 @@ export default function App() {
 
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300">
               <span>ahmedekramy303@gmail.com</span>
-              <button onClick={copyEmail} className="text-blue-400 hover:text-blue-300">
+              <button onClick={copyEmail} aria-label={t.contact.copyEmail} className="text-blue-400 hover:text-blue-300">
                 {copiedEmail ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
               </button>
             </div>
